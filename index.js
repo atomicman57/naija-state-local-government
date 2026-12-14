@@ -1,47 +1,43 @@
-var statesAndLocalGov = require('./src/statesAndLocalGov.json');
+const statesAndLocalGov = require('./src/statesAndLocalGov.json');
 
-function _lower(input) {
-    return input.toLowerCase().trim()
-}
+const FCT_ALIASES = ['fct', 'f.c.t', 'abuja', 'f c t'];
+const FCT_NAME = 'Federal Capital Territory';
+
+const normalize = (input) => {
+    if (!input || typeof input !== 'string') {
+        throw new Error('Invalid Nigeria State: Please provide a valid state name');
+    }
+    return input.toLowerCase().trim();
+};
+
+const normalizeFCT = (state) => {
+    return FCT_ALIASES.includes(state) ? FCT_NAME : state;
+};
+
+const findStateData = (stateName) => {
+    const normalizedState = normalize(stateName);
+    const state = normalizeFCT(normalizedState);
+
+    const stateData = statesAndLocalGov.find(
+        (item) => normalize(item.state) === normalize(state)
+    );
+
+    if (!stateData) {
+        throw new Error(`State not found: ${stateName}`);
+    }
+
+    return stateData;
+};
 
 module.exports = {
-    all: function() {
-        return statesAndLocalGov;
+    all: () => statesAndLocalGov,
+
+    states: () => statesAndLocalGov.map((item) => item.state),
+
+    senatorial_districts: (state) => {
+        const stateData = findStateData(state);
+        return stateData.senatorial_districts;
     },
-    states: function () {
-        return statesAndLocalGov.map(function (nigeriaStates) {
-            return nigeriaStates.state;
-        });
-    },
-    senatorial_districts: function (state) {
-        state = _lower(state);
 
-        if (!state || state == "") {
-            throw new Error('Invalid Nigeria State');
-        }
-
-        if (['fct', 'f.c.t', 'abuja', 'f c t'].includes(state)) {
-            state = 'Federal Capital Territory'
-        }
-
-        const response = statesAndLocalGov.find(function (nigeriaStates) {
-            return _lower(nigeriaStates.state) === _lower(state);
-        });
-        return response.senatorial_districts;
-    },
-    lgas: function (state) {
-        state = _lower(state);
-
-        if (!state || state == "") {
-            throw new Error('Invalid Nigeria State');
-        }
-
-        if (['fct', 'f.c.t', 'abuja', 'f c t'].includes(state)) {
-            state = 'Federal Capital Territory'
-        }
-
-        return statesAndLocalGov.find(function (nigeriaStates) {
-            return _lower(nigeriaStates.state) === _lower(state);
-        });
-    }
+    lgas: (state) => findStateData(state)
 };
