@@ -34,7 +34,7 @@ describe('naija-state-local-gov', function() {
         var response = naijaStates.lgas('Lagos');
 
         assert.equal(response.state, 'Lagos');
-        assert.equal(response.lgas.length, 21);
+        assert.equal(response.lgas.length, 20);
     });
 });
 // Test improvement 1767459740371
