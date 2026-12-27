@@ -42,6 +42,7 @@
       "Maiha",
       "Mayo-Belwa",
       "Michika",
+      "Mubi North",
       "Mubi South",
       "Numan",
       "Shelleng",
@@ -171,12 +172,12 @@
       "Kwande",
       "Logo",
       "Makurdi",
+      "Obi",
       "Ogbadibo",
       "Ohimini",
       "Oju",
       "Okpokwu",
       "Otukpo",
-      "Oturkpa",
       "Tarka",
       "Ukum",
       "Ushongo",
@@ -324,7 +325,6 @@
       "Igueben",
       "Ikpoba-Okha",
       "Orhionmwon",
-      "Ologbo",
       "Oredo",
       "Ovia-North-East",
       "Ovia-South-West",
@@ -342,7 +342,7 @@
       "Ekiti-East",
       "Ekiti-South-West",
       "Ekiti-West",
-      "Emure/Ise/Orun",
+      "Emure",
       "Gbonyin",
       "Ido-Osi",
       "Ijero",
@@ -437,8 +437,7 @@
       "Oru-West",
       "Owerri-Municipal",
       "Owerri-North",
-      "Owerri-West",
-      "Unuimo"
+      "Owerri-West"
     ]
   },
   {
@@ -453,7 +452,6 @@
       "Babura",
       "Biriniwa",
       "Birnin-Kudu",
-      "Bosuwa",
       "Buji",
       "Dutse",
       "Gagarawa",
@@ -929,7 +927,6 @@
       "Ikwerre",
       "Khana",
       "Obia/Akpor",
-      "Ogba-Egbema-Ndoni",
       "Ogba/Egbema/Ndoni",
       "Ogu/Bolo",
       "Okirika",
@@ -1034,6 +1031,7 @@
       "Maru",
       "Shinkafi",
       "Talata-Mafara",
+      "Tsafe",
       "Zurmi"
     ]
   }
